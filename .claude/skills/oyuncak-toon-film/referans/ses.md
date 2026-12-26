@@ -7,7 +7,7 @@
 | Bütünleşik | -13,7 LUFS (`mix.py` -14'e, -1 dBTP'ye getirir) |
 | LRA | 6,3 LU |
 | Yan/orta | -7,4 dB (diyalog ortada, müzik/efekt geniş) |
-| Bant (toplama göre dB) | 20–60: -14 · 60–120: -7 · 120–250: -6 · 250–500: -7 · 500–1k: -10 · 1–2k: -12 · 2–4k: -12 · 4–8k: -14 · 8–16k: -17 |
+| Bant (toplama göre dB; `mix.py` en alt bası buna göre kısar) | 20–60: -14 · 60–120: -7 · 120–250: -6 · 250–500: -7 · 500–1k: -10 · 1–2k: -12 · 2–4k: -12 · 4–8k: -14 · 8–16k: -17 |
 | ≥0,25 sn sessizlik | 37 dakikada 115 adet: ~19 sn'de bir |
 
 ## 2. Kurallar

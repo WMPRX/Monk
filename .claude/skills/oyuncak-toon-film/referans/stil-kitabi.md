@@ -1,6 +1,6 @@
 # Stil kitabı: görünüm
 
-Sayılar 37 dakikalık referans filmin tamamından ölçüldü (1709 plan). "~" ile verilenler göz tahminidir.
+Sayılar 37 dakikalık referans filmin tamamından ölçüldü (1709 plan; `olcumler.json`daki 1733, aynı filmin biraz daha duyarlı kesme sayımıdır). "~" ile verilenler göz tahminidir.
 
 ## 1. Karakter yapısı
 
@@ -54,11 +54,11 @@ Kurallar:
 
 | Ölçü | Referans |
 |---|---|
-| Ortalama parlaklık | ~.47 |
-| %5 / %95 parlaklık | ~.16 / ~.78 (siyah tam siyah, beyaz tam beyaz değil) |
-| Doygunluk | ~.40, iç mekânda ~.46 |
-| Köşe/merkez parlaklık | .77 (belirgin vinyet) |
-| Ortalama RGB, tüm film | .54 / .45 / .45 |
+| Ortalama parlaklık | .46 |
+| %5 / %95 parlaklık | .15 / .80 (siyah tam siyah, beyaz tam beyaz değil) |
+| Doygunluk | .38, sıcak iç mekânda ~.46 |
+| Köşe/merkez parlaklık | .76 (hafif ama hep var olan vinyet) |
+| Ortalama RGB, tüm film | .54 / .45 / .44 |
 | Ortalama RGB, sıcak iç mekân | .56 / .40 / .33 |
 
 İlk render neredeyse her zaman fazla sarı ve fazla doygun çıkar. `lit` mavisini yükselt, `sat` 1,0'da tut, `bloom` .34 civarı.
