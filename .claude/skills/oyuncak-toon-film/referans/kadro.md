@@ -11,13 +11,13 @@ export const cast = A => kadro(A, ['juno', 'opal']);      // film/cast.js
 
 | | **Juno** · ana karakter | **Kaptan Opal** · akıl hocası, komik telaş | **Gale** · kötü | **Pip** · yoldaş, komik rahatlama |
 |---|---|---|---|---|
-| Siluet | küçük gövde, dev kıvırcık saç bulutu, arkada iki atkı ucu | geniş gövde, eğik kaptan şapkası, dışa kıvrık saç uçları | çok uzun ve ince, yana savrulan saç, huni yaka | kısa ve tombul, başının üstünde geniş tepsi |
+| Siluet | küçük gövde, dev kıvırcık saç bulutu, arkada iki atkı ucu | geniş gövde, eğik kaptan şapkası, dışa kıvrık saç uçları | çok uzun ve ince, yana savrulan saç, huni yaka | kısa gövde, yuvarlak baş, iki yana açılan kepçe kulaklar |
 | Baskın renk | gece mavisi `#34357f` + turkuaz `#17a3a0` | mor `#9a55b0` + lacivert `#28407c` | zümrüt `#1f7a78` + gece `#2b3358` | yeşil çizgi `#3d9a5f` + krem |
-| Vurgu | altın kuyruklu yıldız toka, turuncu bel çantası | pirinç düğme ve apolet, sarı çizme | kor turuncusu yaka astarı, buz taşı | renkli donutlar |
+| Vurgu | altın kuyruklu yıldız toka, turuncu bel çantası | pirinç düğme ve apolet, sarı çizme | kor turuncusu yaka astarı, buz taşı | önlükte pembe donut, kırmızı tabanlı beyaz ayakkabı |
 | Yüz imzası | turkuaz göz, sol gözün altında yıldız ben | kalın yuvarlak gözlük, pembe yanak | sarı-turuncu yatık göz; ağzı **hiç görünmez** | kalın kaş, kepçe kulak, yeşil göz |
 | Boy / baş | 1,22 / ,255 | 1,72 / ,30 | 1,98 / ,27 | 1,14 / ,26 |
-| Huy | sakin, az konuşur, ciddi ciddi komik | bilgili ama ilk paniğe kapılan | kibar, ölçülü, hiç bağırmaz | iyi niyetli, tepsiyi düşürmemeye odaklı |
-| Oyun | `determined`, `calm`, `smug`; eller belde | `shock`, `laugh`; iki el havada, gözü büyür | kaş ve kapakla oynar; açık avuç, kalkık çene | `shock`, `happy`; baş eğilince tepsi de eğilir |
+| Huy | sakin, az konuşur, ciddi ciddi komik | bilgili ama ilk paniğe kapılan | kibar, ölçülü, hiç bağırmaz | iyi niyetli, telaşlı fırıncı çırağı |
+| Oyun | `determined`, `calm`, `smug`; eller belde | `shock`, `laugh`; iki el havada, gözü büyür | kaş ve kapakla oynar; açık avuç, kalkık çene | `shock`, `happy`, `laugh`; baş hızlı döner |
 | Ses | `oPC5I9GKjMReiaM29gjY` | `2w5twzryiFg9VNnXphRP` | seçilmedi: alçak, yavaş | seçilmedi: ince, hızlı |
 
 ## Kullanım notları
@@ -25,8 +25,7 @@ export const cast = A => kadro(A, ['juno', 'opal']);      // film/cast.js
 - **Juno:** `hem` (−1…1) atkıyı uçurur: koşu, patlama, iniş. Siyah-beyaz donmada `headM.uniforms.uEyeKeep.value = 1` ile gözleri turkuaz kalır. Saç bulutu kadrajı doldurur; yakın planda tepesinin kesilmesi normaldir.
 - **Opal:** şapka için başın üstünde ~0,1 m fazladan pay bırak. Gözlük camı yoktur, göz çizimi olduğu gibi okunur.
 - **Gale:** ağız kapalı olduğundan dudak senkronu gerekmez; konuşurken kaşı ve başı oynat. Yaka gövdeye bağlıdır, `headY` ±0,6'yı geçmesin. Boyu yüzünden yakın plan hedefi y ≈ 1,66.
-- **Pip:** `ch.tepsi` ayrı bir gruptur; sallamak ya da düşürmek için döndür. Yakın planda tepsi üstten taşar, istenirse kamerayı biraz geri al.
-- Parçalar: `juno.yildiz`, `opal.sapka`, `gale.yaka`, `pip.tepsi`.
+- Parçalar: `juno.yildiz`, `opal.sapka`, `gale.yaka`.
 
 ## Yeni karakter eklerken
 

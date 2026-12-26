@@ -34,7 +34,7 @@ new Character({
 - **Yetişkin erkek gözü:** `eyeW 12, eyeH 16, lash 0`. Çocuk/genç: `17/27`.
 - **Saç:** `HAIR.curly` (kıvırcık bulut: `lift lean n`), `flip` (dışa kıvrık), `wind` (rüzgârda savrulan: `side len`), `buzz`, `bob spiky long swept tuft`; ekler `fringe pigtail braid beard moustache`. Kel kafa: `hair` verme.
 - **Kıyafet çizimi:** `garment(renk, kumaş, (g,w,h)=>{…})` 1024×512 tuvaldir; yatayda gövdeyi sarar (0,5 = ön orta), üstü yakadır. `stitch(g, noktalar)` krem dikiş, `button(g,x,y,r)`.
-- Örnekler: `kit/src/kadro.js` (ceket, atkı, şapka, gözlük, palto, dev yaka, tepsi). Hazır oyuncular: `kadro.md`.
+- Örnekler: `kit/src/kadro.js` (ceket, atkı, şapka, gözlük, palto, dev yaka, önlük). Hazır oyuncular: `kadro.md`.
 - Oyuncu sayfası: `render.mjs --root sablon --film film/lineup.js --stills 0,1`.
 
 Ten için şeftali-krem ile koyu bakır arası; sarımsı ton seçme. Kütüphanede hazır başlangıçlar: `#fccdb0`, `#ffd2bd`, `#e0a585`, `#dba07e`, `#a9683f`.
