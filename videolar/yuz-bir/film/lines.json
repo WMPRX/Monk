@@ -1,0 +1,10 @@
+[
+ {"id": "p1", "voice": "8LQS4H6IYf1unP46qbKD", "text": "[excited, proud] Oldu! [laughs] Yüzüncü denemede!", "speed": 1.08},
+ {"id": "p2", "voice": "8LQS4H6IYf1unP46qbKD", "text": "[panicked] Hayır hayır hayır!", "speed": 1.15},
+ {"id": "p3", "voice": "8LQS4H6IYf1unP46qbKD", "text": "[panicked, shouting] Denize gidiyor!", "speed": 1.12},
+ {"id": "p4", "voice": "8LQS4H6IYf1unP46qbKD", "text": "[overjoyed, relieved] Kurtardın onu!", "speed": 1.05},
+ {"id": "p5", "voice": "8LQS4H6IYf1unP46qbKD", "text": "[gasps, delighted] Beğendin mi?!", "speed": 1.08},
+ {"id": "j1", "voice": "oPC5I9GKjMReiaM29gjY", "text": "[calm, deadpan] Hallederim.", "speed": 1.0},
+ {"id": "j2", "voice": "oPC5I9GKjMReiaM29gjY", "text": "[deadpan, mouth full] Güzel olmuş.", "speed": 0.98},
+ {"id": "j3", "voice": "oPC5I9GKjMReiaM29gjY", "text": "[deadpan, gentle] Yüz bir.", "speed": 0.95}
+]

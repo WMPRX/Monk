@@ -18,7 +18,7 @@ export const cast = A => kadro(A, ['juno', 'opal']);      // film/cast.js
 | Boy / baş | 1,22 / ,255 | 1,72 / ,30 | 1,98 / ,27 | 1,14 / ,26 |
 | Huy | sakin, az konuşur, ciddi ciddi komik | bilgili ama ilk paniğe kapılan | kibar, ölçülü, hiç bağırmaz | iyi niyetli, telaşlı fırıncı çırağı |
 | Oyun | `determined`, `calm`, `smug`; eller belde | `shock`, `laugh`; iki el havada, gözü büyür | kaş ve kapakla oynar; açık avuç, kalkık çene | `shock`, `happy`, `laugh`; baş hızlı döner |
-| Ses | `oPC5I9GKjMReiaM29gjY` | `2w5twzryiFg9VNnXphRP` | seçilmedi: alçak, yavaş | seçilmedi: ince, hızlı |
+| Ses | `oPC5I9GKjMReiaM29gjY` | `2w5twzryiFg9VNnXphRP` | seçilmedi: alçak, yavaş | `8LQS4H6IYf1unP46qbKD` |
 
 ## Referans sayfaları
 

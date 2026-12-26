@@ -35,3 +35,7 @@ def rattle(d=.8, n=11, seed=4):
 def wind(d=2.0, seed=1): r = np.random.default_rng(seed); t = T(d); x = bp(r.standard_normal(len(t)), 200, 1100); return nrm(x * (.6 + .4 * np.sin(2 * np.pi * .7 * t + 1)) * np.minimum(t / .3, 1) * np.minimum((d - t) / .3, 1))
 def blink(d=.09): t = T(d); return nrm(np.sin(2 * np.pi * (1250 - 5200 * t) * t) * env(t, .002, .018))
 def reverb(x, d=1.1, wet=.22): n = int(d * SR); h = noise(n) * np.exp(-np.arange(n) / SR * 6.2 / d); h = lp(h, 5200); h /= np.sqrt((h ** 2).sum()); m = len(x) + n; y = np.fft.irfft(np.fft.rfft(x, m) * np.fft.rfft(h, m), m); y[:len(x)] += x * (1 / max(wet, .01)); return (y * wet).astype('float32')
+def plop(d=.45): t = T(d); return nrm(np.sin(2 * np.pi * np.cumsum(260 + 900 * np.clip(t / .09, 0, 1) ** 2) / SR) * env(t, .004, .045) + .35 * lp(noise(len(t)), 2200) * env(t, .002, .05))
+def splash(d=1.2): t = T(d); return nrm(bp(noise(len(t)), 500, 6500) * env(t, .012, .20) + .6 * bp(noise(len(t)), 1800, 9000) * env(np.maximum(t - .10, 0), .08, .28) * (t > .10) + .5 * lp(noise(len(t)), 400) * env(t, .004, .10))
+def boing(d=.5, f=210): t = T(d); return nrm(np.sin(2 * np.pi * np.cumsum(f * (1 + .9 * np.clip(t / .12, 0, 1)) * (1 + .12 * np.sin(2 * np.pi * 17 * t))) / SR) * env(t, .004, .13))
+def slide(d=.8, f0=1500, f1=480): t = T(d); return nrm(np.sin(2 * np.pi * np.cumsum(f0 * (f1 / f0) ** (t / d) * (1 + .012 * np.sin(2 * np.pi * 7 * t))) / SR) * np.minimum(t / .04, 1) * np.minimum((d - t) / .06, 1))
