@@ -38,7 +38,7 @@ mkdir -p $P && cp -r $S/sablon/. $P/                             # başlangıç:
 3. **Set.** `film/film.js` içinde `kit/sets.js` parçalarıyla kur. Eksik doku/arka plan: `python3 $S/araclar/doku_uret.py istekler.json $P/assets` (proje `assets/` klasörü kitinkinin önüne geçer).
 4. **Ses.** `referans/ses.md`. Replikleri üret, sürelerini ölç, plan sürelerini **sesten** çıkar (`film/edl.js`).
 5. **Planlar.** Her plan `shots.ad(t)` fonksiyonudur ve `t`nin saf fonksiyonu olmalıdır. `referans/motor.md` API'dir.
-6. **Kontrol sayfası.** `$S/kit/kontrol.sh $P` → `$P/out/kontrol.jpg`. **Aç ve bak.** Aşağıdaki listeyi geçmeden render alma.
+6. **Kontrol sayfası.** `$S/kit/kontrol.sh $P` → `$P/out/kontrol.jpg`. **Aç ve bak.** Sonra `UC=1 $S/kit/kontrol.sh $P 640 6` ile her planın ilk ve son karesine de bak: kamera duvarın içinden başlıyorsa yalnız orada görünür. Aşağıdaki listeyi geçmeden render alma.
 7. **Miks.** `node film/mkmix.mjs`, sonra `python3 $S/kit/audio/mix.py film/mix.json out/mix.wav --env film/env.json` ($P içinde). `env.json` dudak senkronudur; render'dan önce üretilir.
 8. **Render.** `node $S/kit/render.mjs --root $P --film film/film.js --audio $P/out/mix.wav --out $P/out/film.mp4` (GPU'suz 4 çekirdekte 1080p kare başı ~0,5–0,8 sn; arka planda çalıştır, kesilirse aynı komut kaldığı yerden sürer).
 9. **Ölç.** `python3 $S/araclar/stil_kiyasla.py $P/out/film.mp4` → referans hedeflerinden sapanları listeler. Sonra filmi baştan sona kare örnekleriyle izle.

@@ -10,7 +10,7 @@ Three.js + başsız Chromium. GPU gerekmez (SwiftShader). Her kare `t`nin saf fo
 
 | İş | Komut |
 |---|---|
-| Kontrol sayfası | `kit/kontrol.sh P [genişlik] [sütun]` · belirli anlar: `TS=1.2,3.4 kit/kontrol.sh P` |
+| Kontrol sayfası | `kit/kontrol.sh P [genişlik] [sütun]` · belirli anlar: `TS=1.2,3.4 kit/kontrol.sh P` · her planın ilk ve son karesi: `UC=1 kit/kontrol.sh P` |
 | Tek kareler | `node kit/render.mjs --root P --film film/film.js --stills 1.2,3.4 --out P/out/k.jpg` |
 | Taslak video | `… --w 960 --h 540 --sub 1 --out P/out/taslak.mp4` |
 | Son render | `… --jobs 3 --audio P/out/mix.wav --out P/out/film.mp4` (`--gl gpu` ekran kartı varsa) |
