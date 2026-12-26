@@ -36,7 +36,7 @@
 
 ## 4. Efekt paleti (`kit/audio/sfx.py`, tamamı sentez, lisanssız)
 
-`whoosh riser boom impact thud knock click clunk powerdown ting shimmer heartbeat drone steam rattle wind blink` ve `reverb`.
+`whoosh riser boom impact thud knock click clunk powerdown ting shimmer heartbeat drone steam rattle wind blink plop splash boing slide` ve `reverb`.
 
 Donma sahnesi reçetesi: `boom` (renk çekilince, g .6, rev .35) + `drone` (g .16) + `heartbeat` (0,5 sn sonra) → `riser` (temasa kadar, g .42) → sessizlik → `impact` (g .95, geniş) → `shimmer`.
 
@@ -57,7 +57,7 @@ Donma sahnesi reçetesi: `boom` (renk çekilince, g .6, rev .35) + `drone` (g .1
 
 - Oyun yönergesi köşeli parantezle: `[whispers]`, `[gasps]`, `[deadpan, cheerful]`, `[amazed, breathless]`.
 - `ELEVENLABS_API_KEY` ortam değişkeni ya da kimliği ekleyen bir proxy gerekir.
-- Hesaptaki klon sesleri kullanıcı açıkça istemedikçe kullanma. Örnekte iki kütüphane sesi var: Kaptan Opal `2w5twzryiFg9VNnXphRP`, Juno `oPC5I9GKjMReiaM29gjY`.
+- Hesaptaki klon sesleri kullanıcı açıkça istemedikçe kullanma. Kullanılan kütüphane sesleri: Kaptan Opal `2w5twzryiFg9VNnXphRP`, Juno `oPC5I9GKjMReiaM29gjY`, Pip `8LQS4H6IYf1unP46qbKD`.
 - Tonlar: kahraman sakin ve düz; kötü alçak, ölçülü, uzun duraklı; yaşlı telaşlı ve nefesli; çocuk net ve şaşırtıcı derecede ciddi.
 
 ## 7. Dudak senkronu
