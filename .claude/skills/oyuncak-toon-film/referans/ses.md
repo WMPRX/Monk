@@ -36,7 +36,17 @@
 
 ## 4. Efekt paleti (`kit/audio/sfx.py`, tamamı sentez, lisanssız)
 
-`whoosh riser boom impact thud knock click clunk powerdown ting shimmer heartbeat drone steam rattle wind blink plop splash boing slide` ve `reverb`.
+`whoosh riser boom impact thud knock click clunk powerdown ting shimmer heartbeat drone steam rattle wind blink plop splash boing slide sea hum roll bite scuff` ve `reverb`.
+
+**Önce fizik, sonra süs.** Görünen her temasın kendi malzeme sesi olsun; `boing`, `slide`, `blink`, `ting` gibi elektronik tınılar sahnede en fazla bir şakaya kalsın.
+
+| Görüntü | Ses |
+|---|---|
+| Ahşaba iniş | `thud` + `knock` (f 150) + `scuff` |
+| Yuvarlanan nesne | `roll`: taşta f 420, ahşapta f 210; zemin değişince ton da değişir |
+| Isırma | `bite` |
+| Lamba, makine | açılışta `clunk`, yanarken `hum` (g .06–.10), kapanışta `click` + `clunk` |
+| Deniz kıyısı | film boyunca `sea`: dışarıda g .13, içeride g .035. Müzik kesilince de sürer, boşluk ölü kalmaz |
 
 Donma sahnesi reçetesi: `boom` (renk çekilince, g .6, rev .35) + `drone` (g .16) + `heartbeat` (0,5 sn sonra) → `riser` (temasa kadar, g .42) → sessizlik → `impact` (g .95, geniş) → `shimmer`.
 

@@ -42,6 +42,7 @@ mkdir -p $P && cp -r $S/sablon/. $P/                             # başlangıç:
 7. **Miks.** `node film/mkmix.mjs`, sonra `python3 $S/kit/audio/mix.py film/mix.json out/mix.wav --env film/env.json` ($P içinde). `env.json` dudak senkronudur; render'dan önce üretilir.
 8. **Render.** `node $S/kit/render.mjs --root $P --film film/film.js --audio $P/out/mix.wav --out $P/out/film.mp4` (GPU'suz 4 çekirdekte 1080p kare başı ~0,5–0,8 sn; arka planda çalıştır, kesilirse aynı komut kaldığı yerden sürer).
 9. **Ölç.** `python3 $S/araclar/stil_kiyasla.py $P/out/film.mp4` → referans hedeflerinden sapanları listeler. Sonra filmi baştan sona kare örnekleriyle izle.
+10. **Denetlet (isteğe bağlı).** `python3 $S/araclar/astra_denetle.py $P/out/film.mp4` → Astra filmi izler, dinler, kusur listesi yazar. Seyrek karelere bakar; her bulguyu düzeltmeden önce karede doğrula.
 
 ## Kontrol sayfasında bak
 
@@ -49,6 +50,9 @@ mkdir -p $P && cp -r $S/sablon/. $P/                             # başlangıç:
 - Plaka kenarı, boş gökyüzü, tavan boşluğu görünüyor mu? Ters açılarda `SET.panorama` kullan.
 - Arka arkaya iki plan aynı ölçekte mi? Ölçek ya da açı her kesmede değişsin.
 - Kadraja istemeden giren karakter var mı? O planda `root.visible = false`.
+- **Neden–sonuç görünüyor mu?** Kim attı, kim ısırdı, ne neye değdi: temas karesi kadrajda ve engelsiz olsun, varsayıma kalmasın.
+- Konuşanın ağzını elindeki nesne ya da öndeki kafa kapatıyor mu?
+- Günün saati planlar arasında tutuyor mu? Dışarısı geceyse içerideki pencere de gece olmalı.
 - El, diz, saç kıyafeti deliyor mu? Göz başka yere mi bakıyor (`gx`, `gy`)?
 - Siyah-beyaz planda yalnız istenen şey mi renkli?
 - Genel ton sarıya/kahveye kaçıyor mu? Ten şeftali-krem kalmalı.
@@ -68,7 +72,7 @@ mkdir -p $P && cp -r $S/sablon/. $P/                             # başlangıç:
 | `kit/` | Motor, dokular, ses sentezi, render |
 | `sablon/` | Yeni film için başlangıç projesi |
 | `ornek/fener/` | Bitmiş örnek: kaynak + MP4 |
-| `araclar/` | Video analizi (Astra izler ve dinler), doku üretimi, stil kıyaslama, karakter sayfası (`kunye.py`) |
+| `araclar/` | Video analizi (Astra izler ve dinler), film denetimi (`astra_denetle.py`), doku üretimi, stil kıyaslama, karakter sayfası (`kunye.py`) |
 
 ## Başka bir videonun stilini öğrenmek
 

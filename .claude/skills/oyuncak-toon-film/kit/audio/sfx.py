@@ -39,3 +39,15 @@ def plop(d=.45): t = T(d); return nrm(np.sin(2 * np.pi * np.cumsum(260 + 900 * n
 def splash(d=1.2): t = T(d); return nrm(bp(noise(len(t)), 500, 6500) * env(t, .012, .20) + .6 * bp(noise(len(t)), 1800, 9000) * env(np.maximum(t - .10, 0), .08, .28) * (t > .10) + .5 * lp(noise(len(t)), 400) * env(t, .004, .10))
 def boing(d=.5, f=210): t = T(d); return nrm(np.sin(2 * np.pi * np.cumsum(f * (1 + .9 * np.clip(t / .12, 0, 1)) * (1 + .12 * np.sin(2 * np.pi * 17 * t))) / SR) * env(t, .004, .13))
 def slide(d=.8, f0=1500, f1=480): t = T(d); return nrm(np.sin(2 * np.pi * np.cumsum(f0 * (f1 / f0) ** (t / d) * (1 + .012 * np.sin(2 * np.pi * 7 * t))) / SR) * np.minimum(t / .04, 1) * np.minimum((d - t) / .06, 1))
+def sea(d=6.0, seed=3): r = np.random.default_rng(seed); t = T(d); w = .5 + .5 * np.sin(2 * np.pi * .16 * t - 1.2) ** 3; return nrm((lp(r.standard_normal(len(t)), 420) * 2.2 * (.6 + .4 * w) + bp(r.standard_normal(len(t)), 900, 5200) * .5 * w) * np.minimum(t / .5, 1) * np.minimum((d - t) / .5, 1))
+def hum(d=2.0, f=100): t = T(d); return nrm(sum(a * np.sin(2 * np.pi * f * k * t + k) for a, k in ((1, 1), (.6, 2), (.28, 3), (.16, 5))) * (1 + .06 * np.sin(2 * np.pi * 7.3 * t)) * np.minimum(t / .12, 1) * np.minimum((d - t) / .06, 1))
+def roll(d=1.0, f=320, tur=7.0, seed=6):
+    """Yuvarlanan nesne: f govde tonu (tas ~420, ahsap ~210), tur saniyedeki temas sayisi."""
+    r = np.random.default_rng(seed); t = T(d); out = lp(r.standard_normal(len(t)), f * 2) * .5 * (.6 + .4 * np.sin(2 * np.pi * tur * t)); i = 0
+    while i < len(t) - 1: g = knock(.09, f * (.85 + .3 * r.random())) * (.35 + .5 * r.random()); n = min(len(g), len(t) - i); out[i:i + n] += g[:n]; i += int(SR / tur * (.75 + .5 * r.random()))
+    return nrm(out * np.minimum(t / .04, 1) * np.minimum((d - t) / .08, 1))
+def bite(d=.4, seed=8):
+    r = np.random.default_rng(seed); t = T(d); out = lp(r.standard_normal(len(t)), 700) * env(t, .02, .06) * .9
+    for k in range(9): s = .012 + .017 * k + .006 * r.random(); u = np.maximum(t - s, 0); out += (t > s) * bp(r.standard_normal(len(t)), 1200, 5200) * env(u, .001, .008) * (.9 - .07 * k)
+    return nrm(out)
+def scuff(d=.25): t = T(d); return nrm(bp(noise(len(t)), 700, 3600) * np.minimum(t / .03, 1) * np.exp(-t * 16))
