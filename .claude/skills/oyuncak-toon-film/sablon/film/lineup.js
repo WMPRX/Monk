@@ -1,0 +1,8 @@
+// Turnaround + every expression, for checking a new cast. t: 0 = line-up, then one 5x3 expression per second.
+import * as THREE from 'three'; import { Stage, loadAssets, shotCam, EXPR, toon, mesh } from './deps.js'; import { cast } from './cast.js';
+export default async ({ W, H, canvas }) => { const S = new Stage(W, H, canvas), A = await loadAssets(['tex_fabric', 'tex_cobble', 'bg_sky_day', 'tex_wood']), sc = new THREE.Scene(), cam = new THREE.PerspectiveCamera(), C = Object.values(cast(A)); C.forEach(c => sc.add(c.root));
+  sc.add(mesh(new THREE.PlaneGeometry(30, 30), toon({ map: A.cobble, scale: 14, rim: 0 }), { ink: false, rot: [-Math.PI / 2, 0, 0] })); sc.add(mesh(new THREE.PlaneGeometry(36, 20), toon({ map: A.bg_sky_day, flat: 1 }), { ink: false, shadow: false, pos: [0, 7, -15] }));
+  const L = Object.keys(EXPR); return { dur: 1 + C.length * L.length, fps: 30, render(f) { const t = f / 30, k = Math.floor(t); S.look('day'); S.shadowBox([0, 1, 0], 2.6);
+      if (k === 0) { C.forEach((x, i) => { x.root.visible = true; x.update({ x: (i - (C.length - 1) / 2) * .95, ry: t * 6.283 + (i ? -.25 : .25) }, EXPR.neutral); }); shotCam(cam, { at: [0, 1.0, 5.0], to: [0, .85, 0], fov: 24 }, 0); }
+      else { const w = C[Math.floor((k - 1) / L.length) % C.length], e = L[(k - 1) % L.length]; C.forEach(x => x.root.visible = x === w); w.update({ ry: [0, .55, -.5][(k - 1) % 3], hRx: .3, hRy: 1.12, hRz: .26, cR: ((k - 1) % 4) / 3 }, EXPR[e]); const y = w.head.getWorldPosition(new THREE.Vector3()).y + w.o.headR * .8; shotCam(cam, { at: [0, y, 2.1], to: [0, y - .08, 0], fov: 25 }, 0); }
+      S.sub(sc, cam, 0, 1); S.finish(); } }; };

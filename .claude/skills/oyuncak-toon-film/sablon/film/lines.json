@@ -1,0 +1,4 @@
+[
+ {"id": "kiz_yakin", "voice": "SES_ID", "text": "[calm, determined] Çekil usta.", "speed": 1.0},
+ {"id": "usta_omuz", "voice": "SES_ID", "text": "[worried] Yapma!", "speed": 1.05}
+]
