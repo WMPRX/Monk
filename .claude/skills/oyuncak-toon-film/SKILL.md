@@ -7,7 +7,7 @@ description: Yuvarlak "oyuncak" kafalı, anime gözlü 3D toon karakterlerle; el
 
 37 dakikalık bir referans film plan plan ölçülerek çıkarılmış stil + o stili üreten çalışan motor.
 **Kopyalanan şey stildir** (görünüm, ışık, kurgu, kamera, oyunculuk, ses dokusu). Karakterler, hikâye, replikler ve müzik her projede **özgün** olur; referans filmin karakterlerini (kıyafet + saç + isim bileşimiyle) yeniden yapma.
-**Hazır kadro:** Juno (ana karakter), Kaptan Opal, Gale, Pip. Kullanıcı başka karakter istemedikçe bunları kullan; kartları `referans/kadro.md`. Karakterler küresel izleyiciye göredir: belirli bir kültüre, ülkeye ya da inanca bağlama.
+**Hazır kadro:** Juno (ana karakter), Kaptan Opal, Gale, Pip. Kullanıcı başka karakter istemedikçe bunları kullan; kartları `referans/kadro.md`, görsel sayfaları `referans/karakterler/`. Karakterler küresel izleyiciye göredir: belirli bir kültüre, ülkeye ya da inanca bağlama.
 
 Örnek sonuç: `ornek/fener/fener.mp4` (25 sn, 22 plan). Önce onu ve `ornek/fener/kontrol.jpg` dosyasını aç, hedef odur.
 
@@ -60,6 +60,7 @@ mkdir -p $P && cp -r $S/sablon/. $P/                             # başlangıç:
 | `referans/stil-kitabi.md` | Görünüm, ışık, palet, efekt; ölçülmüş sayılar |
 | `referans/sahne-dili.md` | Kurgu, kamera, hazır sahne kalıpları, yazım teknikleri |
 | `referans/kadro.md`, `kadro.jpg` | Hazır özgün oyuncular, huyları, sesleri, yeni karakter kuralları |
+| `referans/karakterler/` | Her oyuncunun referans sayfası (yönler, pozlar, ifadeler, renkler) ve `kartlar.json`; eski kadro da burada |
 | `referans/karakter.md` | Oyunculuk kuralları, karakter/yüz/poz/saç seçenekleri |
 | `referans/ses.md` | Miks reçetesi, müzik ve efekt haritası, seslendirme |
 | `referans/motor.md` | Motor API'si, komutlar, sorun giderme |
@@ -67,7 +68,7 @@ mkdir -p $P && cp -r $S/sablon/. $P/                             # başlangıç:
 | `kit/` | Motor, dokular, ses sentezi, render |
 | `sablon/` | Yeni film için başlangıç projesi |
 | `ornek/fener/` | Bitmiş örnek: kaynak + MP4 |
-| `araclar/` | Video analizi (Astra izler ve dinler), doku üretimi, stil kıyaslama |
+| `araclar/` | Video analizi (Astra izler ve dinler), doku üretimi, stil kıyaslama, karakter sayfası (`kunye.py`) |
 
 ## Başka bir videonun stilini öğrenmek
 
