@@ -1,12 +1,13 @@
 ---
 name: oyuncak-toon-film
-description: Yuvarlak "oyuncak" kafalı, anime gözlü 3D toon karakterlerle; elde boyanmış masal setlerinde, saniyede bir kesen sinematik kurguyla, siyah-beyaz donma ve manga çarpma kareleriyle Türkçe (veya başka dilde) kısa film/video üretir. Tamamen kodla (Three.js) render edilir, sesi ve müziğiyle birlikte MP4 verir. Kullanıcı "oyuncak toon", "yuvarlak kafalı karakterli video", "o anime 3D stilde film", "Fener filmi gibi" dediğinde ya da bu stilde senaryo, sahne, karakter, fragman istediğinde kullan. Ayrıca başka bir videonun stilini Astra'ya izletip ölçmek için de kullan.
+description: Yuvarlak "oyuncak" kafalı, anime gözlü 3D toon karakterlerle; elde boyanmış masal setlerinde, saniyede bir kesen sinematik kurguyla, siyah-beyaz donma ve manga çarpma kareleriyle Türkçe (veya başka dilde) kısa film/video üretir. Tamamen kodla (Three.js) render edilir, sesi ve müziğiyle birlikte MP4 verir. Kullanıcı "oyuncak toon", "yuvarlak kafalı karakterli video", "o anime 3D stilde film", "Fener filmi gibi", "Juno'lu video" dediğinde ya da bu stilde senaryo, sahne, karakter, fragman istediğinde kullan. Ayrıca başka bir videonun stilini Astra'ya izletip ölçmek için de kullan.
 ---
 
 # Oyuncak Toon Film
 
 37 dakikalık bir referans film plan plan ölçülerek çıkarılmış stil + o stili üreten çalışan motor.
 **Kopyalanan şey stildir** (görünüm, ışık, kurgu, kamera, oyunculuk, ses dokusu). Karakterler, hikâye, replikler ve müzik her projede **özgün** olur; referans filmin karakterlerini (kıyafet + saç + isim bileşimiyle) yeniden yapma.
+**Hazır kadro:** Juno (ana karakter), Kaptan Opal, Gale, Pip. Kullanıcı başka karakter istemedikçe bunları kullan; kartları `referans/kadro.md`. Karakterler küresel izleyiciye göredir: belirli bir kültüre, ülkeye ya da inanca bağlama.
 
 Örnek sonuç: `ornek/fener/fener.mp4` (25 sn, 22 plan). Önce onu ve `ornek/fener/kontrol.jpg` dosyasını aç, hedef odur.
 
@@ -33,7 +34,7 @@ mkdir -p $P && cp -r $S/sablon/. $P/                             # başlangıç:
 ```
 
 1. **Senaryo.** `referans/sahne-dili.md` oku. Film bir küçük gündelik istek + bir orantısız olay + bir kuru espri üzerine kurulur. Replikler 1–6 kelime. Plan listesini tabloda yaz: `ad | sn | ölçek/açı | ne olur | ses`.
-2. **Oyuncular.** `referans/karakter.md` oku, `film/cast.js` yaz. Siluet + tek baskın renk + tek aksesuar ile ayrışsınlar.
+2. **Oyuncular.** `referans/kadro.md`den seç, `film/cast.js`e yaz. Yeni karakter gerekiyorsa `referans/karakter.md` oku. Siluet + tek baskın renk + tek aksesuar ile ayrışsınlar.
 3. **Set.** `film/film.js` içinde `kit/sets.js` parçalarıyla kur. Eksik doku/arka plan: `python3 $S/araclar/doku_uret.py istekler.json $P/assets` (proje `assets/` klasörü kitinkinin önüne geçer).
 4. **Ses.** `referans/ses.md`. Replikleri üret, sürelerini ölç, plan sürelerini **sesten** çıkar (`film/edl.js`).
 5. **Planlar.** Her plan `shots.ad(t)` fonksiyonudur ve `t`nin saf fonksiyonu olmalıdır. `referans/motor.md` API'dir.
@@ -58,6 +59,7 @@ mkdir -p $P && cp -r $S/sablon/. $P/                             # başlangıç:
 |---|---|
 | `referans/stil-kitabi.md` | Görünüm, ışık, palet, efekt; ölçülmüş sayılar |
 | `referans/sahne-dili.md` | Kurgu, kamera, hazır sahne kalıpları, yazım teknikleri |
+| `referans/kadro.md`, `kadro.jpg` | Hazır özgün oyuncular, huyları, sesleri, yeni karakter kuralları |
 | `referans/karakter.md` | Oyunculuk kuralları, karakter/yüz/poz/saç seçenekleri |
 | `referans/ses.md` | Miks reçetesi, müzik ve efekt haritası, seslendirme |
 | `referans/motor.md` | Motor API'si, komutlar, sorun giderme |

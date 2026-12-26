@@ -21,7 +21,7 @@ export const EXPR = {
 };
 export const LOOK = {
   eye: '#8a4b1e', eyeLow: '#e0a45a', skin: '#ffd9c2', inkC: '#1c0f1a', brow: '#3a2220', browW: 1, eyeW: 15, eyeH: 24, eyeX: 21, eyeY: -5,
-  lash: 1, freckles: 0, wrinkles: 0, blushC: '#f0705f', baseBlush: .35, nose: 1, mouthY: -31, scar: null,
+  lash: 1, freckles: 0, mark: null, wrinkles: 0, blushC: '#f0705f', baseBlush: .35, nose: 1, mouthY: -31, scar: null,
 };
 
 export class Face {
@@ -40,6 +40,7 @@ export class Face {
       r.addColorStop(0, rgba(L.blushC, .55 * blush)); r.addColorStop(1, rgba(L.blushC, 0)); g.fillStyle = r; g.beginPath(); g.ellipse(x, y, 9, 6, 0, 0, 7); g.fill();
       if ((p.blush ?? 0) > .4) { g.strokeStyle = rgba('#c8392f', .6 * p.blush); g.lineWidth = .5; for (const d of [-2, 0, 2]) line(g, x + d - .7, y - 1.4, x + d + .7, y + 1.4); } }
     if (L.freckles) { g.fillStyle = rgba('#a8623c', .6); for (const s of [-1, 1]) for (const [a, b] of [[14, -18], [18, -20.5], [22, -18.2], [16.5, -22.5], [21, -22.5]]) dot(g, s * a, b, .62); }
+    if (L.mark) { const [x, y, r = 1.6, c = '#5a2a1c'] = L.mark; g.fillStyle = c; g.beginPath(); for (let i = 0; i < 10; i++) { const a = Math.PI / 2 + i * Math.PI / 5, q = i % 2 ? r * .45 : r; g.lineTo(x + Math.cos(a) * q, y + Math.sin(a) * q); } g.closePath(); g.fill(); }   // star-shaped beauty mark [x, y, r, colour]
     if (L.wrinkles) { g.strokeStyle = rgba('#8a4a35', .45 * L.wrinkles); g.lineWidth = .45;
       for (const s of [-1, 1]) { for (const a of [-4, 0, 4]) line(g, s * (L.eyeX + 14.5), L.eyeY + a * .8, s * (L.eyeX + 18.5), L.eyeY + a * 1.5); arc3(g, s * 10, -17, s * 14, -22, s * 14, -28); }
       arc3(g, -13, 25, 0, 28, 13, 25); arc3(g, -9, 29.5, 0, 32, 9, 29.5); }

@@ -39,7 +39,7 @@ varying vec3 vC, vN, vW, vO, vON; varying vec2 vU;
 uniform vec3 uL,uLit,uShade,uBounce,uRimC,uFogC,uP0c,uP1c; uniform vec4 uP0,uP1;
 uniform float uRimK,uFogN,uFogF,uFogK,uMono,uMonoGain,uSMon,uSMs; uniform sampler2D uSM; uniform mat4 uSMm;
 uniform vec3 uColor,uEmis,uSpecC; uniform sampler2D uMap,uFace; uniform vec4 uMapT; uniform float uTexK;
-uniform float uBin,uBinK,uEyeTop,uTh,uSoft,uRim,uSpec,uGloss,uKeep,uAlpha,uMetal,uFlat,uShK,uFaceR,uEyeKeep;
+uniform vec4 uEyeE; uniform float uBin,uBinK,uTh,uSoft,uRim,uSpec,uGloss,uKeep,uAlpha,uMetal,uFlat,uShK,uFaceR,uEyeKeep;
 float smp(vec2 u,float z){ return step(z, texture2D(uSM,u).r); }
 float shadow(vec3 w, vec3 n){
   if(uSMon<.5) return 1.;
@@ -90,7 +90,7 @@ void main(){
   if(uFogK>0.){ float f=smoothstep(uFogN,uFogF,distance(cameraPosition,vW))*uFogK; c=mix(c,uFogC,f); }
   float kp=uKeep;
 #ifdef FACE
-  { float mx=max(alb.r,max(alb.g,alb.b)),mn=min(alb.r,min(alb.g,alb.b)); kp=max(kp,uEyeKeep*step(asin(clamp(normalize(vO).y,-1.,1.)),uEyeTop)*step(uEyeTop-.62,asin(clamp(normalize(vO).y,-1.,1.)))*smoothstep(.6,.95,ink)*smoothstep(.25,.5,(mx-mn)/max(mx,.01))); }
+  { float mx=max(alb.r,max(alb.g,alb.b)),mn=min(alb.r,min(alb.g,alb.b)); kp=max(kp,uEyeKeep*step(length((vec2(abs(atan(vO.x,vO.z)),asin(clamp(normalize(vO).y,-1.,1.)))-uEyeE.xy)/uEyeE.zw),1.)*smoothstep(.6,.95,ink)*smoothstep(.25,.5,(mx-mn)/max(mx,.01))); }
 #endif
   if(uMono>0.&&kp<1.){ float y=dot(c,vec3(.33,.52,.15)); y=smoothstep(.02,1.02,y)*uMonoGain; vec3 g=y*vec3(.97,.985,1.03); c=mix(c,g,uMono*(1.-kp)); }
   if(uBin>.5){ float b=uBinK*max(step(.5,smoothstep(-.02,.02,nl-.12)),step(.5,rim)); b=mix(b,step(.45,dot(alb,vec3(.33))),step(.5,ink)*uBinK); c=vec3(b); }
@@ -116,7 +116,7 @@ export function toon(o = {}) {
       uMap: { value: o.map ?? white }, uFace: { value: o.face ?? white }, uMapT: { value: new THREE.Vector4(Array.isArray(s) ? s[0] : s, Array.isArray(s) ? s[1] : s, 0, 0) },
       uTexK: { value: o.texK ?? 1 }, uTh: { value: o.th ?? 0.02 }, uSoft: { value: o.soft ?? 0.018 }, uRim: { value: o.rim ?? 0.55 },
       uSpec: { value: o.spec ?? 0 }, uGloss: { value: o.gloss ?? 40 }, uKeep: { value: o.keep ?? 0 }, uAlpha: { value: o.alpha ?? 1 },
-      uMetal: { value: o.metal ?? 0 }, uFlat: { value: o.flat ?? 0 }, uShK: { value: o.receive ?? 1 }, uFaceR: { value: o.faceR ?? 1.15 }, uEyeKeep: { value: o.eyeKeep ?? 0 }, uEyeTop: { value: 1 }, uBinK: { value: 0 },
+      uMetal: { value: o.metal ?? 0 }, uFlat: { value: o.flat ?? 0 }, uShK: { value: o.receive ?? 1 }, uFaceR: { value: o.faceR ?? 1.15 }, uEyeKeep: { value: o.eyeKeep ?? 0 }, uEyeE: { value: new THREE.Vector4(.38, -.09, .17, .27) }, uBinK: { value: 0 },
     },
   });
   m.userData.toon = true; return m;

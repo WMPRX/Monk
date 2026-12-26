@@ -57,7 +57,7 @@ Donma sahnesi reçetesi: `boom` (renk çekilince, g .6, rev .35) + `drone` (g .1
 
 - Oyun yönergesi köşeli parantezle: `[whispers]`, `[gasps]`, `[deadpan, cheerful]`, `[amazed, breathless]`.
 - `ELEVENLABS_API_KEY` ortam değişkeni ya da kimliği ekleyen bir proxy gerekir.
-- Hesaptaki klon sesleri kullanıcı açıkça istemedikçe kullanma. Örnekte iki kütüphane sesi var: Dede `mF7tIc9VLrznhGooGjaT`, Defne `oPC5I9GKjMReiaM29gjY`.
+- Hesaptaki klon sesleri kullanıcı açıkça istemedikçe kullanma. Örnekte iki kütüphane sesi var: Kaptan Opal `2w5twzryiFg9VNnXphRP`, Juno `oPC5I9GKjMReiaM29gjY`.
 - Tonlar: kahraman sakin ve düz; kötü alçak, ölçülü, uzun duraklı; yaşlı telaşlı ve nefesli; çocuk net ve şaşırtıcı derecede ciddi.
 
 ## 7. Dudak senkronu

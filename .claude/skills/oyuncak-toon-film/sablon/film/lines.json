@@ -1,4 +1,4 @@
 [
- {"id": "kiz_yakin", "voice": "SES_ID", "text": "[calm, determined] Çekil usta.", "speed": 1.0},
- {"id": "usta_omuz", "voice": "SES_ID", "text": "[worried] Yapma!", "speed": 1.05}
+ {"id": "juno_yakin", "voice": "SES_ID", "text": "[calm, determined] Buraya kadar, Gale.", "speed": 1.0},
+ {"id": "gale_omuz", "voice": "SES_ID", "text": "[shocked] İmkânsız!", "speed": 1.05}
 ]

@@ -21,10 +21,10 @@ new Character({
   skin: '#fccdb0', build: 1,       // .9 ince – 1.25 iri
   seed: 5, hairColor: '#2f9fa4',
   face: { eye:'#b5561c', eyeLow:'#ffc861', brow:'#155a60', eyeW:17, eyeH:27, eyeX:22, eyeY:-5,
-          lash:1, freckles:0, wrinkles:0, baseBlush:.35, blushC:'#f0705f', browW:1, mouthY:-31, scar:null },
+          lash:1, freckles:0, wrinkles:0, baseBlush:.35, blushC:'#f0705f', browW:1, mouthY:-31, scar:null, mark:null /* yıldız ben [x,y,r,renk] */ },
   hair: HAIR.spiky(),              // ya da c => { HAIR.bob({len:-40})(c); pigtail(c,118,-14); }
   top:  { map: garment(renk, A.fabric, cizFonksiyonu), sleeve:'#…', puff:1.2, sleeveT:.93, cuff:true },
-  legs: { color:'#…', wide:1 }, boots: { color:'#…', sole:'#…' }, belt: { color, buckle } | false,
+  legs: { color:'#…', wide:1, balloon:0 /* bol paça ~.03–.06 */ }, boots: { color:'#…', sole:'#…' }, belt: { color, buckle } | false,
   coat: { map|color, len:.27, flare:.28, r0:.14, folds:6 },   // palto/etek; dizi kapatmıyorsa flare'i artır
   cape: { color, len:.45 }, glove: '#…', ears: true,
   extra: (ch, A) => { ch.ball.add(...) /* şapka */; ch.onUpdate = p => {...} },   // aksesuar
@@ -32,10 +32,10 @@ new Character({
 ```
 
 - **Yetişkin erkek gözü:** `eyeW 12, eyeH 16, lash 0`. Çocuk/genç: `17/27`.
-- **Saç:** `HAIR.bob spiky long swept tuft`; ekler `fringe pigtail braid beard moustache`. Kel kafa: `hair` verme.
+- **Saç:** `HAIR.curly` (kıvırcık bulut: `lift lean n`), `flip` (dışa kıvrık), `wind` (rüzgârda savrulan: `side len`), `buzz`, `bob spiky long swept tuft`; ekler `fringe pigtail braid beard moustache`. Kel kafa: `hair` verme.
 - **Kıyafet çizimi:** `garment(renk, kumaş, (g,w,h)=>{…})` 1024×512 tuvaldir; yatayda gövdeyi sarar (0,5 = ön orta), üstü yakadır. `stitch(g, noktalar)` krem dikiş, `button(g,x,y,r)`.
-- Örnekler: `sablon/film/cast.js` (sade), `ornek/fener/film/cast.js` (palto, örgü kazak, bere, sakal).
-- Oyuncu sayfası: `render.mjs --root ornek/fener --film film/lineup.js --stills 0,1`.
+- Örnekler: `kit/src/kadro.js` (ceket, atkı, şapka, gözlük, palto, dev yaka, tepsi). Hazır oyuncular: `kadro.md`.
+- Oyuncu sayfası: `render.mjs --root sablon --film film/lineup.js --stills 0,1`.
 
 Ten için şeftali-krem ile koyu bakır arası; sarımsı ton seçme. Kütüphanede hazır başlangıçlar: `#fccdb0`, `#ffd2bd`, `#e0a585`, `#dba07e`, `#a9683f`.
 

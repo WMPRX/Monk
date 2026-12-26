@@ -1,9 +1,9 @@
 [
- {"id":"d1","voice":"mF7tIc9VLrznhGooGjaT","text":"[gasps] Fener söndü!","speed":1.1},
- {"id":"d2","voice":"mF7tIc9VLrznhGooGjaT","text":"[panicked] Gemiler kayalara gidiyor!","speed":1.12},
- {"id":"k1","voice":"oPC5I9GKjMReiaM29gjY","text":"[determined, calm] Çekil dede. Ben yakarım.","speed":1.0},
- {"id":"d3","voice":"mF7tIc9VLrznhGooGjaT","text":"[confused] Neyle?","speed":1.0},
- {"id":"k2","voice":"oPC5I9GKjMReiaM29gjY","text":"[whispers] Bununla.","speed":0.95},
- {"id":"d4","voice":"mF7tIc9VLrznhGooGjaT","text":"[amazed, breathless] Na... Nasıl yaptın?","speed":1.0},
- {"id":"k3","voice":"oPC5I9GKjMReiaM29gjY","text":"[deadpan, cheerful] Düğmesi varmış.","speed":1.0}
+ {"id": "d1", "voice": "2w5twzryiFg9VNnXphRP", "text": "[gasps] Fener söndü!", "speed": 1.1},
+ {"id": "d2", "voice": "2w5twzryiFg9VNnXphRP", "text": "[panicked] Gemiler kayalara gidiyor!", "speed": 1.12},
+ {"id": "k1", "voice": "oPC5I9GKjMReiaM29gjY", "text": "[determined, calm] Çekil kaptan. Ben yakarım.", "speed": 1.0},
+ {"id": "d3", "voice": "2w5twzryiFg9VNnXphRP", "text": "[confused] Neyle?", "speed": 1.0},
+ {"id": "k2", "voice": "oPC5I9GKjMReiaM29gjY", "text": "[whispers] Bununla.", "speed": 0.95},
+ {"id": "d4", "voice": "2w5twzryiFg9VNnXphRP", "text": "[amazed] Nasıl yaptın?!", "speed": 1.0},
+ {"id": "k3", "voice": "oPC5I9GKjMReiaM29gjY", "text": "[deadpan, cheerful] Düğmesi varmış.", "speed": 1.0}
 ]
