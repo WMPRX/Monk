@@ -25,7 +25,7 @@ new Character({
   hair: HAIR.spiky(),              // ya da c => { HAIR.bob({len:-40})(c); pigtail(c,118,-14); }
   top:  { map: garment(renk, A.fabric, cizFonksiyonu), sleeve:'#…', puff:1.2, sleeveT:.93, cuff:true },
   legs: { color:'#…', wide:1, balloon:0 /* bol paça ~.03–.06 */ }, boots: { color:'#…', sole:'#…' }, belt: { color, buckle } | false,
-  coat: { map|color, len:.27, flare:.28, r0:.14, folds:6 },   // palto/etek; dizi kapatmıyorsa flare'i artır
+  coat: { map|color, len:.27, flare:.28, r0:.14, folds:6, sq:.82 /* ön-arka derinlik */ },   // palto/etek; dizi kapatmıyorsa flare'i artır
   cape: { color, len:.45 }, glove: '#…', ears: true,
   extra: (ch, A) => { ch.ball.add(...) /* şapka */; ch.onUpdate = p => {...} },   // aksesuar
 })
@@ -66,7 +66,7 @@ Karıştır: `mixExpr(EXPR.calm, EXPR.shock, u)`. Üstüne yaz: `{ ...EXPR.shock
 | `fRx fRy fRz` / `fL…` | ayak hedefi |
 | `hem` | etek/palto savrulması · `squash` kafa ezilmesi (0–0,3) |
 
-Hazır pozlar: **eller belde** `hRx .26 hRy .62 hRz .02 eR .9` (+ sol simetri) · **iki el havada** `hRx .3 hRy 1.3 hRz .25 cR 0` · **yumruk uzat** `twist -.3 lean .25 hRx .12 hRy .98 hRz .52 cR 1` · **işaret et** `hRx .2 hRy 1.12 hRz .3` · **şaşırıp geri** `lean -.12 headR -.08`.
+Hazır pozlar: **eller belde** `hRx .165 hRy .70 hRz .07 eR 1.6 cR .7` (+ sol simetri) · **iki el havada** `hRx .3 hRy 1.3 hRz .25 cR 0` · **yumruk uzat** `twist -.3 lean .25 hRx .12 hRy .98 hRz .52 cR 1` · **işaret et** `hRx .2 hRy 1.12 hRz .3` · **şaşırıp geri** `lean -.12 headR -.08`.
 
 ```js
 C.update(yuz(track([[0, A], [.1, B], [.8, C2, .12]], t), t), { ...EXPR.determined, blink: blink(t, [.9]) });
