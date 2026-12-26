@@ -1,0 +1,6 @@
+<!doctype html><meta charset="utf-8"><style>html,body{margin:0;background:#111}canvas{display:block;width:100vw;height:auto}</style><canvas id="c"></canvas>
+<script type="importmap">{"imports":{"three":"./node_modules/three/build/three.module.js","three/addons/":"./node_modules/three/examples/jsm/","kit/":"./src/"}}</script>
+<script type="module">
+const q=new URLSearchParams(location.search);const W=+(q.get('w')||1920),H=+(q.get('h')||1080);
+try{const m=await import('./'+(q.get('film')||'film/film.js'));window.film=await m.default({W,H,canvas:document.getElementById('c')});window.ready=1}catch(e){window.err=String(e.stack||e);console.error(e)}
+</script>

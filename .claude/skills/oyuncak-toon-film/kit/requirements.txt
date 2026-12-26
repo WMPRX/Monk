@@ -1,0 +1,5 @@
+numpy
+scipy
+pillow
+# yalniz araclar/video_analiz.py icin:
+opencv-python-headless

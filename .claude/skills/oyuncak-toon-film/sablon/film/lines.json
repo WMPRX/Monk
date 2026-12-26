@@ -1,0 +1,4 @@
+[
+ {"id": "juno_yakin", "voice": "SES_ID", "text": "[calm, determined] Buraya kadar, Gale.", "speed": 1.0},
+ {"id": "gale_omuz", "voice": "SES_ID", "text": "[shocked] İmkânsız!", "speed": 1.05}
+]
